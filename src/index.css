@@ -1,0 +1,71 @@
+@import 'tailwindcss';
+
+/* Black and white only; no radii, no shadows. Spacing: 2 (8px), 4 (16px), 6 (24px). Control height: 12 (48px). */
+@theme {
+  --color-*: initial;
+  --color-black: #000;
+  --color-white: #fff;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --font-sans: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    background: #fff;
+    color: #000;
+    font-size: 16px;
+  }
+  button,
+  input {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: default;
+  }
+  :focus-visible {
+    outline: 2px solid #000;
+    outline-offset: 2px;
+  }
+  /* Inverted controls sit on black, so their outline must stay visible against white. */
+  [data-inverted]:focus-visible {
+    outline-offset: -4px;
+    outline-color: #fff;
+  }
+}
+
+@layer components {
+  .range {
+    appearance: none;
+    background: transparent;
+    height: 48px;
+    width: 100%;
+    margin: 0;
+  }
+  .range::-webkit-slider-runnable-track {
+    height: 2px;
+    background: #000;
+  }
+  .range::-webkit-slider-thumb {
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    margin-top: -11px;
+    background: #000;
+    border: 0;
+    border-radius: 0;
+  }
+  .range::-moz-range-track {
+    height: 2px;
+    background: #000;
+  }
+  .range::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    background: #000;
+    border: 0;
+    border-radius: 0;
+  }
+}
